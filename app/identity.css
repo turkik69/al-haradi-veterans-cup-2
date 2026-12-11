@@ -1,0 +1,32 @@
+@font-face{font-family:"Noto Arabic";src:url('/fonts/NotoSansArabic-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:"Noto Arabic";src:url('/fonts/NotoSansArabic-Bold.ttf') format('truetype');font-weight:700 900;font-display:swap}
+@font-face{font-family:"Naskh Title";src:url('/fonts/NotoNaskhArabic-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:"Naskh Title";src:url('/fonts/NotoNaskhArabic-Bold.ttf') format('truetype');font-weight:700 900;font-display:swap}
+:root{font-family:"Noto Arabic",Tahoma,sans-serif}
+button,input,select{font-family:"Noto Arabic",Tahoma,sans-serif}
+.brand{font-family:"Naskh Title",serif;font-size:27px;line-height:1.2;gap:14px}
+.brand small{font-family:"Noto Arabic",sans-serif;font-size:12px;line-height:1.6}
+.brand-mark{font-family:"Naskh Title",serif;font-size:31px;width:50px;height:50px;border-radius:50% 50% 12px 50%;transform:rotate(-11deg)}
+.site-nav nav button{font-weight:700}
+.hero-inner{min-height:590px;padding-top:48px;padding-bottom:78px;grid-template-columns:1fr .72fr}
+.hero-identity{position:relative;width:max-content;max-width:100%;isolation:isolate;margin:12px 0 3px;padding-left:84px}
+.hero-identity:before{content:"";position:absolute;left:23px;top:32%;width:190px;height:190px;border:2px solid #ddc07c4c;border-left-color:transparent;border-radius:50%;transform:rotate(-33deg);z-index:-1}
+.hero-identity h1{font-family:"Naskh Title",serif;letter-spacing:0;font-weight:700;line-height:.98;margin:0;position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start}
+.title-prefix{font-size:clamp(33px,3.8vw,50px);color:#f1e9d5;margin:0 15px -10px 0;line-height:1.65}
+.hero-identity .title-sheikh{font-size:clamp(77px,9vw,129px);color:#fff;white-space:nowrap;text-shadow:0 8px 25px #061b0f55;line-height:1.22}
+.title-edition{font-size:clamp(49px,5.8vw,83px);color:#e7c77e;margin:-23px 60px 0 0;line-height:1.35;position:relative}
+.title-edition:after{content:"";display:block;width:78%;height:3px;background:linear-gradient(90deg,transparent,#d6b66f);border-radius:8px;margin:-7px auto 0}
+.hero-number{font-family:"Naskh Title",serif;font-size:clamp(165px,23vw,320px);font-weight:700;position:absolute;left:-15px;top:12px;line-height:1;color:#cda85a;opacity:.43;transform:rotate(-11deg);z-index:0;pointer-events:none}
+.hero-tagline{font-family:"Naskh Title",serif;font-size:28px!important;color:#edcd81!important;margin:12px 0 0!important;line-height:1.5!important}
+.hero-copy>p:not(.hero-tagline){margin-top:4px;line-height:1.8;font-size:16px}
+.hero-actions{margin:25px 0 20px}
+.hero-art{opacity:.84}
+.section-heading h2,.panel h3{font-family:"Naskh Title",serif;font-weight:700;line-height:1.45}
+.section-heading h2{font-size:38px}.panel h3{font-size:29px}
+.fact-strip strong,.award-row strong{font-family:"Naskh Title",serif;font-weight:700}
+.fact-strip strong{font-size:39px}
+.awards .award-row strong{font-size:34px}
+.registration label,.site-nav button{font-size:15px}
+@media(max-width:950px){.hero-inner{grid-template-columns:1fr .4fr}.hero-art{opacity:.35}.hero-identity{padding-left:60px}}
+@media(max-width:850px){.hero-inner{grid-template-columns:1fr;min-height:auto}.hero-art{display:none}}
+@media(max-width:560px){.brand{font-size:24px}.brand-mark{width:43px;height:43px}.hero-inner{padding:34px 20px 60px}.hero-identity{padding-left:47px;margin-top:20px}.hero-identity:before{width:120px;height:120px;left:6px;top:36%}.hero-identity .title-sheikh{font-size:clamp(65px,17vw,87px)}.hero-number{font-size:170px;left:-12px;top:20px}.title-prefix{font-size:35px}.title-edition{font-size:56px;margin:-15px 45px 0 0}.hero-tagline{font-size:24px!important}.section-heading h2{font-size:30px}.panel h3{font-size:25px}.site-nav nav button{font-size:12px}}
