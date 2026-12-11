@@ -1,4 +1,5 @@
 import { env } from "cloudflare:workers";
+import { supervisorExists } from "../../supervisor-auth";
 
 export const dynamic = "force-dynamic";
 
@@ -10,9 +11,10 @@ export async function GET() {
     db.prepare("SELECT * FROM fixtures ORDER BY kickoff, rowid").all(),
     db.prepare("SELECT player_id, SUM(count) AS total FROM goals GROUP BY player_id ORDER BY total DESC").all(),
   ]);
-  const [count,settings] = await Promise.all([
+  const [count,settings,supervisorConfigured] = await Promise.all([
     db.prepare("SELECT COUNT(*) AS total FROM players WHERE status = 'approved'").first<{total:number}>(),
     db.prepare("SELECT key,value FROM settings").all<{key:string;value:string}>(),
+    supervisorExists(),
   ]);
-  return Response.json({ players:playerRows.results, teams:teamRows.results, fixtures:fixtureRows.results, goals:goalRows.results, approvedCount:count?.total ?? 0, settings:Object.fromEntries(settings.results.map(x=>[x.key,x.value])) }, {headers:{"Cache-Control":"no-store"}});
+  return Response.json({ players:playerRows.results, teams:teamRows.results, fixtures:fixtureRows.results, goals:goalRows.results, approvedCount:count?.total ?? 0, settings:Object.fromEntries(settings.results.map(x=>[x.key,x.value])), supervisorSetupRequired:!supervisorConfigured }, {headers:{"Cache-Control":"no-store"}});
 }

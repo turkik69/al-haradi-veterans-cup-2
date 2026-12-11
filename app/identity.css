@@ -30,3 +30,9 @@ button,input,select{font-family:"Noto Arabic",Tahoma,sans-serif}
 @media(max-width:950px){.hero-inner{grid-template-columns:1fr .4fr}.hero-art{opacity:.35}.hero-identity{padding-left:60px}}
 @media(max-width:850px){.hero-inner{grid-template-columns:1fr;min-height:auto}.hero-art{display:none}}
 @media(max-width:560px){.brand{font-size:24px}.brand-mark{width:43px;height:43px}.hero-inner{padding:34px 20px 60px}.hero-identity{padding-left:47px;margin-top:20px}.hero-identity:before{width:120px;height:120px;left:6px;top:36%}.hero-identity .title-sheikh{font-size:clamp(65px,17vw,87px)}.hero-number{font-size:170px;left:-12px;top:20px}.title-prefix{font-size:35px}.title-edition{font-size:56px;margin:-15px 45px 0 0}.hero-tagline{font-size:24px!important}.section-heading h2{font-size:30px}.panel h3{font-size:25px}.site-nav nav button{font-size:12px}}
+.host-club{display:flex;align-items:center;gap:14px;width:max-content;max-width:100%;margin:19px 0 0;padding:9px 18px 9px 10px;border:1px solid #e7c77e67;border-radius:14px;background:#ffffff10}
+.host-club img{display:block;width:72px;height:72px;object-fit:contain;background:#fff;border-radius:10px;padding:4px}
+.host-club span,.host-club strong{display:block;line-height:1.5}
+.host-club span{font-size:13px;color:#e2c787}
+.host-club strong{font-family:"Naskh Title",serif;font-size:26px;color:#fff}
+@media(max-width:560px){.host-club{padding:8px 12px 8px 8px}.host-club img{width:60px;height:60px}.host-club strong{font-size:23px}}

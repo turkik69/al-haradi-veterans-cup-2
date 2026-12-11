@@ -17,7 +17,7 @@ export async function POST(request:Request){
     if(!env.ADMIN_EMAIL||!request.headers.get("oai-authenticated-user-id")||request.headers.get("oai-authenticated-user-email")?.toLowerCase()!==env.ADMIN_EMAIL.toLowerCase())return fail("إنشاء حساب المشرف متاح لمالك البطولة فقط.",403);
     if(await supervisorExists())return fail("حساب المشرف أُنشئ مسبقًا.",409);
     if(!/^[a-z][a-z0-9_]{3,31}$/.test(username))return fail("اسم المستخدم من ٤ إلى ٣٢ حرفًا لاتينيًا أو رقمًا أو شرطة سفلية ويبدأ بحرف.");
-    if(password.length<12||password.length>128)return fail("اختر كلمة مرور من ١٢ إلى ١٢٨ حرفًا.");
+    if(password.length<8||password.length>128)return fail("اختر كلمة مرور من ٨ إلى ١٢٨ حرفًا.");
     if(password!==String(data.confirm||""))return fail("تأكيد كلمة المرور غير مطابق.");
     const salt=randomToken(),hash=await passwordHash(password,salt);
     try{await env.DB.prepare("INSERT INTO supervisor(id,username,password_salt,password_hash,created_at) VALUES(1,?,?,?,?)").bind(username,salt,hash,new Date().toISOString()).run()}catch{return fail("حساب المشرف أُنشئ مسبقًا.",409)}
