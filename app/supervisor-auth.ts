@@ -5,9 +5,8 @@ const enc = new TextEncoder();
 const hex = (bytes:Uint8Array) => Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
 
 export async function sha256(value:string){return hex(new Uint8Array(await crypto.subtle.digest("SHA-256",enc.encode(value))))}
-export async function passwordHash(password:string,salt:string){
-  const key=await crypto.subtle.importKey("raw",enc.encode(password),"PBKDF2",false,["deriveBits"]);
-  return hex(new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode(salt),iterations:210000,hash:"SHA-256"},key,256)));
+export async function credentialHash(proof:string,serverSalt:string){
+  return sha256(`${serverSalt}:${proof}`);
 }
 export function randomToken(){const bytes=new Uint8Array(32);crypto.getRandomValues(bytes);return hex(bytes)}
 export function sameOrigin(request:Request){const origin=request.headers.get("origin");return Boolean(origin && origin===new URL(request.url).origin)}
