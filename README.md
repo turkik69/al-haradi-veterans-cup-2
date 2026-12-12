@@ -1,8 +1,8 @@
 # بطولة الشيخ الثانية — قدامى لاعبي الحرادي
 
-الموقع الرسمي للبطولة: https://al-haradi-veterans-cup-2.turki-k69.chatgpt.site
+الموقع الرسمي للبطولة: https://haradi-cup.byyassmin.com
 
-رابط التسجيل المباشر: https://al-haradi-veterans-cup-2.turki-k69.chatgpt.site/?tab=register
+رابط التسجيل المباشر: https://haradi-cup.byyassmin.com/?tab=register
 
 ## فكرة البطولة
 
