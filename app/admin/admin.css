@@ -21,3 +21,9 @@
 .admin input:focus-visible,.admin textarea:focus-visible,.admin select:focus-visible{outline:2px solid #f2c778;outline-offset:2px;border-color:#f2c778}
 .admin select option{background:#10263d;color:#fff}
 .admin input:-webkit-autofill{-webkit-box-shadow:0 0 0 100px #10263d inset;-webkit-text-fill-color:#fff;caret-color:#f5cb80}
+
+/* Summary cards use a dark surface so their labels and counts stay readable. */
+.admin .admin-stats span{background:#172d45;color:#f5f1e9;border:1px solid #b28d62;box-shadow:0 6px 18px #030b17a6;font-weight:700;line-height:1.6}
+.admin .admin-stats b{color:#f3cd86;font-size:30px;line-height:1.35;margin-top:5px}
+.admin header>a{color:#e6c384;font-weight:700}
+.admin header>p{color:#c4d0dd;line-height:1.7}
