@@ -5,3 +5,19 @@
 .supervisor-login .setup-alternative,.admin .login .setup-alternative{display:block;color:#e9bd76;text-decoration:underline;font-weight:700;margin-top:4px;line-height:1.8}
 .supervisor-login .native-submit{border:1px solid #d9b66d;border-radius:9px;background:transparent;color:#f3d89a;padding:12px;font-weight:700;min-height:48px}
 .admin-table .whatsapp-decision{display:inline-block;margin:6px 3px;padding:9px 12px;border-radius:8px;background:#1d8652;color:#fff;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}.admin-table .whatsapp-decision:hover,.admin-table .whatsapp-decision:focus-visible{background:#12683e;color:#fff}
+
+/* Keep every supervisor form field legible against the dark panels. */
+.admin input:not([type="color"]):not([type="range"]):not([type="checkbox"]),
+.admin textarea,
+.admin select{
+  background:#10263d;
+  color:#fff;
+  border:1px solid #a9b8c9;
+  caret-color:#f5cb80;
+  color-scheme:dark;
+  -webkit-text-fill-color:#fff;
+}
+.admin input::placeholder,.admin textarea::placeholder{color:#bac8d8;opacity:1;-webkit-text-fill-color:#bac8d8}
+.admin input:focus-visible,.admin textarea:focus-visible,.admin select:focus-visible{outline:2px solid #f2c778;outline-offset:2px;border-color:#f2c778}
+.admin select option{background:#10263d;color:#fff}
+.admin input:-webkit-autofill{-webkit-box-shadow:0 0 0 100px #10263d inset;-webkit-text-fill-color:#fff;caret-color:#f5cb80}
