@@ -2,6 +2,7 @@ import { env } from "cloudflare:workers";
 import { isSupervisor, sameOrigin } from "../../supervisor-auth";
 import { makeDraw, type DrawResult, type DrawPlayer } from "../../draw";
 import { textFields, designDefaults } from "../../site-design";
+import {posterStages} from "../../poster-config";
 
 async function authorized(request:Request) {
   return isSupervisor(request);
@@ -96,6 +97,20 @@ export async function POST(request:Request) {
       if(!/^#[0-9a-fA-F]{6}$/.test(value))return fail("لون غير صحيح.");
       updates.push([key,value]);
     }
+    await db.batch(updates.map(([key,value])=>db.prepare("INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(key,value)));
+  } else if (action === "poster") {
+    const stage=String(p.stage||"");
+    if(!posterStages.some(([key])=>key===stage))return fail("مرحلة البوستر غير صحيحة.");
+    const textLimits={heading:52,subheading:110,note:75,footer:75} as const;
+    const updates:[string,string][]=[["poster_stage",stage]];
+    for(const [key,limit] of Object.entries(textLimits)){
+      const value=p[key];
+      if(typeof value!=="string"||value.length>limit||(key==="heading"&&!value.trim()))return fail("راجع نصوص البوستر وأطوالها.");
+      updates.push([`poster_${key}`,value.trim()]);
+    }
+    const boxes=p.boxes;
+    if(!Array.isArray(boxes)||boxes.length>4||boxes.some(x=>!x||typeof x.title!=="string"||typeof x.body!=="string"||!x.title.trim()||!x.body.trim()||x.title.length>45||x.body.length>90))return fail("راجع مربعات البوستر: حتى أربعة مربعات بنصوص موجزة.");
+    updates.push(["poster_boxes",JSON.stringify(boxes.map(x=>({title:x.title.trim(),body:x.body.trim()})))]);
     await db.batch(updates.map(([key,value])=>db.prepare("INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(key,value)));
   } else if (action === "player") {
     const status=String(p.status||"");

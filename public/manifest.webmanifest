@@ -1,0 +1,17 @@
+{
+  "name":"بطولة الشيخ الثانية لقدامى لاعبي الحرادي",
+  "short_name":"بطولة الشيخ ٢",
+  "description":"التسجيل ومتابعة المجموعات والمباريات في بطولة الشيخ الثانية",
+  "lang":"ar",
+  "dir":"rtl",
+  "start_url":"/",
+  "scope":"/",
+  "display":"standalone",
+  "background_color":"#071322",
+  "theme_color":"#071322",
+  "icons":[
+    {"src":"/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"/icon-maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}
