@@ -66,3 +66,16 @@ th{background:#1c344d;color:#f0ce8a}td,th{border-color:#ffffff1a}tbody tr:nth-ch
 footer{background:#050e1b;border-top:1px solid #b9856266}footer span,footer a{color:#c6d0da}
 @media(max-width:850px){.hero-inner{grid-template-columns:1fr}.hero{background-position:55% 52%}}
 @media(max-width:560px){.hero{background-image:linear-gradient(90deg,#061321e8,#071624cf),url('/stadium-night.png')}.hero-inner{min-height:570px}.hero-identity .title-sheikh{font-size:clamp(70px,17vw,91px)}.hero-number{left:-13px}.group-list .panel-top{margin:-19px -19px 20px;padding:17px 19px}.fixture-main{margin:22px 13px}.fact-strip span{font-size:12px}.fact-strip strong{font-size:26px}}
+/* Supervisor-controlled public typography and palette. */
+.public-site{font-family:var(--design-body-font);font-size:var(--design-body-size);background:var(--design-navy)}
+.public-site button,.public-site input,.public-site select{font-family:var(--design-body-font)}
+.public-site .hero{background-image:linear-gradient(90deg,var(--design-navy) 6%,#071624e6 46%,#07162470 100%),url('/stadium-night.png')}
+.public-site .hero-identity h1,.public-site .section-heading h2,.public-site .panel h3,.public-site .brand,.public-site .host-club strong{font-family:var(--design-heading-font)}
+.public-site .hero-identity .title-sheikh{font-size:clamp(64px,10vw,var(--design-title-size))}
+.public-site .section-heading h2{font-size:var(--design-heading-size)}
+.public-site .title-edition,.public-site .hero-tagline,.public-site .fact-strip strong,.public-site .text-link{color:var(--design-gold)!important}
+.public-site .brand-mark,.public-site .rule-list b,.public-site .rank,.public-site .fixture-head{background:var(--design-red)}
+.public-site .hero-number{color:var(--design-red)}
+.public-site .panel-kicker,.public-site .section-kicker{color:var(--design-gold)}
+.public-site .secondary{background:var(--design-red)}
+@media(max-width:560px){.public-site .hero-identity .title-sheikh{font-size:clamp(56px,16vw,calc(var(--design-title-size) * .68))}.public-site .hero{background-image:linear-gradient(90deg,var(--design-navy),#071624cf),url('/stadium-night.png')}}

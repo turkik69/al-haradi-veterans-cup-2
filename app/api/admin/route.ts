@@ -1,6 +1,7 @@
 import { env } from "cloudflare:workers";
 import { isSupervisor, sameOrigin } from "../../supervisor-auth";
 import { makeDraw, type DrawResult, type DrawPlayer } from "../../draw";
+import { textFields, designDefaults } from "../../site-design";
 
 async function authorized(request:Request) {
   return isSupervisor(request);
@@ -73,6 +74,29 @@ export async function POST(request:Request) {
     const fields=["registration_close","tournament_start","venue","sponsor"];
     for(const key of fields){const value=String(p[key]||"").trim().slice(0,100);if(key.endsWith("close")||key.endsWith("start")){if(value&&!/^\d{4}-\d{2}-\d{2}$/.test(value))return fail("صيغة التاريخ غير صحيحة.");}
       await db.prepare("INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(key,value).run();}
+  } else if (action === "site_design") {
+    const updates: [string,string][]=[];
+    for(const [key] of textFields){
+      const value=p[key];
+      if(typeof value!=="string"||value.length>600)return fail("راجع النصوص؛ الحد الأقصى ٦٠٠ حرف لكل حقل.");
+      updates.push([key,value.trim()]);
+    }
+    for(const key of ["design_heading_font","design_body_font"] as const){
+      const value=String(p[key]??designDefaults[key]);
+      if(!["naskh","sans"].includes(value))return fail("نوع الخط غير صحيح.");
+      updates.push([key,value]);
+    }
+    for(const [key,min,max] of [["design_title_size",70,180],["design_heading_size",24,52],["design_body_size",14,22]] as const){
+      const value=Number(p[key]);
+      if(!Number.isInteger(value)||value<min||value>max)return fail("حجم الخط خارج الحدود المسموحة.");
+      updates.push([key,String(value)]);
+    }
+    for(const key of ["design_navy","design_red","design_gold"] as const){
+      const value=String(p[key]??"");
+      if(!/^#[0-9a-fA-F]{6}$/.test(value))return fail("لون غير صحيح.");
+      updates.push([key,value]);
+    }
+    await db.batch(updates.map(([key,value])=>db.prepare("INSERT INTO settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").bind(key,value)));
   } else if (action === "player") {
     const status=String(p.status||"");
     if(!["approved","rejected","pending"].includes(status)) return fail("حالة غير صحيحة");
