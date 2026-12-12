@@ -1,11 +1,15 @@
 import { env } from "cloudflare:workers";
 import { clearSessionCookie,newSession,passwordHash,randomToken,revokeSession,sameOrigin,sessionCookie,supervisorExists } from "../../supervisor-auth";
 
-const fail=(message:string,status=400)=>Response.json({message},{status,headers:{"Cache-Control":"no-store"}});
-
 export async function POST(request:Request){
+  const native=new URL(request.url).searchParams.get("native")==="1";
+  const fail=(message:string,status=400)=>native
+    ? Response.redirect(new URL(`/admin?setup_error=${encodeURIComponent(message)}`,request.url),303)
+    : Response.json({message},{status,headers:{"Cache-Control":"no-store"}});
   if(!sameOrigin(request))return fail("مصدر الطلب غير مصرح.",403);
-  let data:Record<string,unknown>;try{data=await request.json()}catch{return fail("طلب غير صالح")}
+  let data:Record<string,unknown>;
+  try{data=native?Object.fromEntries((await request.formData()).entries()):await request.json()}catch{return fail("طلب غير صالح")}
+  const success=async()=>({headers:{"Set-Cookie":sessionCookie(await newSession()),"Cache-Control":"no-store"}});
   const action=String(data.action||"");
   if(action==="logout"){
     await revokeSession(request);
@@ -21,7 +25,8 @@ export async function POST(request:Request){
     if(password!==String(data.confirm||""))return fail("تأكيد كلمة المرور غير مطابق.");
     const salt=randomToken(),hash=await passwordHash(password,salt);
     try{await env.DB.prepare("INSERT INTO supervisor(id,username,password_salt,password_hash,created_at) VALUES(1,?,?,?,?)").bind(username,salt,hash,new Date().toISOString()).run()}catch{return fail("حساب المشرف أُنشئ مسبقًا.",409)}
-    return Response.json({ok:true},{headers:{"Set-Cookie":sessionCookie(await newSession()),"Cache-Control":"no-store"}});
+    const options=await success();
+    return native?new Response(null,{status:303,headers:{...options.headers,Location:new URL("/admin",request.url).toString()}}):Response.json({ok:true},options);
   }
   if(action!=="login")return fail("عملية غير معروفة.");
   const supervisor=await env.DB.prepare("SELECT username,password_salt,password_hash,failed_attempts,locked_until FROM supervisor WHERE id=1").first<{username:string;password_salt:string;password_hash:string;failed_attempts:number;locked_until:string|null}>();
@@ -34,5 +39,6 @@ export async function POST(request:Request){
     return fail("اسم المستخدم أو كلمة المرور غير صحيحين.",401);
   }
   await env.DB.prepare("UPDATE supervisor SET failed_attempts=0,locked_until=NULL WHERE id=1").run();
-  return Response.json({ok:true},{headers:{"Set-Cookie":sessionCookie(await newSession()),"Cache-Control":"no-store"}});
+  const options=await success();
+  return native?new Response(null,{status:303,headers:{...options.headers,Location:new URL("/admin",request.url).toString()}}):Response.json({ok:true},options);
 }
