@@ -36,3 +36,33 @@ button,input,select{font-family:"Noto Arabic",Tahoma,sans-serif}
 .host-club span{font-size:13px;color:#e2c787}
 .host-club strong{font-family:"Naskh Title",serif;font-size:26px;color:#fff}
 @media(max-width:560px){.host-club{padding:8px 12px 8px 8px}.host-club img{width:60px;height:60px}.host-club strong{font-size:23px}}
+/* Visual identity inspired by the supplied sports posters. */
+:root{color:#f3f4f7;background:#071322}
+body{background:#071322;color:#f3f4f7}
+.site-nav{background:#071322ee;border-bottom:1px solid #cba56b45;position:relative;z-index:4}
+.brand-mark{background:#9d2939;color:#fff;border:1px solid #e4b772;box-shadow:0 0 20px #b9434938}
+.site-nav nav button{color:#dce3ed}.site-nav nav button.active,.site-nav nav button:hover{color:#f6d591;background:#8c253444}
+.hero{background:linear-gradient(90deg,#061321 6%,#071624e6 46%,#07162470 100%),url('/stadium-night.png') center 57%/cover no-repeat;border-bottom:1px solid #d8b36c66}
+.hero-inner{min-height:650px;grid-template-columns:1fr .42fr}
+.hero-art{display:none}.hero-copy{max-width:790px}.eyebrow{letter-spacing:.03em;color:#e6c17e}
+.hero-identity:before{border-color:#b83b4f7a;border-left-color:transparent;box-shadow:0 0 35px #b83b4f27}
+.hero-number{color:#b84250;opacity:.72;left:-32px;transform:rotate(-13deg)}
+.hero-identity .title-sheikh{font-size:clamp(90px,10vw,145px);text-shadow:0 5px 0 #081421,0 12px 40px #0009}
+.title-prefix{color:#f6e7bf}.title-edition,.hero-tagline{color:#e7bd71!important}.title-edition:after{background:linear-gradient(90deg,transparent,#b43b4c,#efc782)}
+.hero-copy>p:not(.hero-tagline){color:#dbe3e8}.host-club{background:#071321c9;border-color:#d9ac6570;backdrop-filter:blur(10px)}
+.primary{background:linear-gradient(135deg,#eac886,#c79d54);color:#101c2b;border:1px solid #f1d99c;box-shadow:0 12px 28px #080e1a6b}.primary:hover{background:#f6d798}
+.secondary{background:#9c293b98;border-color:#d37075}.secondary:hover{background:#aa3045}
+.hero-meta{color:#f0d7a6}.fact-strip{background:#112239;border:1px solid #bd8d5a6e;box-shadow:0 22px 48px #02091495}.fact-strip>div{border-color:#d9ac6547}.fact-strip strong{color:#e6bd76}.fact-strip span{color:#d2dce6}
+.content{background:transparent}.section-kicker,.panel-kicker{color:#deae72}.section-heading h2{color:#faf4eb}.live-tag{background:#2b3a49;color:#e6c794}
+.panel{background:linear-gradient(145deg,#132338,#0d1c2f);border:1px solid #65738566;color:#f2f1ee;box-shadow:0 12px 32px #030a18a0}
+.panel h3{color:#fff}.muted,.rule-list span,.side-notes ul{color:#c2cedb}.rule-list>div,.award-row{border-color:#ffffff25}.rule-list b{background:#922b3d;color:#fff}
+.awards{background:linear-gradient(145deg,#722537,#311c2d 55%,#122238);border-color:#cdab73}.awards .award-row strong,.mini-awards b{color:#f4cf88}.mini-awards div{background:#ffffff16}
+.text-link{color:#ebbd78}.scorers li{border-color:#ffffff24}
+.group-list .panel{overflow:hidden}.group-list .panel-top{background:linear-gradient(90deg,#9d293b,#4e2639);margin:-28px -28px 23px;padding:22px 28px;border-bottom:2px solid #d9b477}.panel-top h3{margin:0;font-size:31px}.panel-top span{color:#f0d69b;border:1px solid #e8c47a78;padding:5px 11px;border-radius:4px}
+th{background:#1c344d;color:#f0ce8a}td,th{border-color:#ffffff1a}tbody tr:nth-child(even){background:#ffffff0a}tbody tr:hover{background:#9c344426}.rank{background:#a33143;color:#fff}.roster-count{color:#a7bac9}.team-rosters details{border-color:#ffffff30;background:#ffffff08}.team-rosters summary span,.roster small{color:#c2cfdb}.roster>div{background:#263a4e}
+.fixture-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr))}.fixture{position:relative;overflow:hidden;padding:0;text-align:center;border-color:#b884596b;background:linear-gradient(135deg,#172e49,#0b1b31)}.fixture:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0,#b7444b33,transparent 60%);pointer-events:none}.fixture-head{display:flex;justify-content:space-between;align-items:center;background:#7c283b;padding:13px 20px;border-bottom:2px solid #d9b678}.fixture-stage,.fixture-status{background:none;color:#fff3e2;padding:0;font-size:14px;font-weight:700}.fixture-status{color:#efc982}.fixture-main{position:relative;grid-template-columns:minmax(0,1fr) 82px minmax(0,1fr);margin:28px 22px;gap:9px;direction:rtl}.fixture-main strong{font-family:'Naskh Title',serif;color:#fff;font-size:clamp(22px,3vw,31px);line-height:1.4;overflow-wrap:anywhere}.score{font-family:Arial,sans-serif;font-size:28px;color:#f3d189;background:#081827;border:1px solid #bc805d;border-radius:8px;padding:12px 3px;direction:ltr}.fixture p{position:relative;background:#1d2e44;margin:0;padding:14px;color:#d7e0e9;border-top:1px solid #ffffff24}
+.empty{background:linear-gradient(145deg,#172b45,#111c30);border-style:dashed;border-color:#a47966}.empty p{color:#c3d0dc}
+.registration label{color:#f0e5d4}.registration input:not([type=checkbox]),.registration select{background:#0b1b2b;color:#fff;border-color:#7e8696}.registration input::placeholder{color:#9daebd}.registration label small,.required,.optional{color:#d1ad78}.check input{accent-color:#ac3347}.form-message,.privacy-note{background:#193d40;color:#e0f5ef}.side-notes li::marker{color:#d6aa6a}
+footer{background:#050e1b;border-top:1px solid #b9856266}footer span,footer a{color:#c6d0da}
+@media(max-width:850px){.hero-inner{grid-template-columns:1fr}.hero{background-position:55% 52%}}
+@media(max-width:560px){.hero{background-image:linear-gradient(90deg,#061321e8,#071624cf),url('/stadium-night.png')}.hero-inner{min-height:570px}.hero-identity .title-sheikh{font-size:clamp(70px,17vw,91px)}.hero-number{left:-13px}.group-list .panel-top{margin:-19px -19px 20px;padding:17px 19px}.fixture-main{margin:22px 13px}.fact-strip span{font-size:12px}.fact-strip strong{font-size:26px}}
